@@ -1,0 +1,24 @@
+{
+  "name": "StockAnalysis Dev Container",
+  // Use 3.11 for OpenBB compatibility
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "pip install --upgrade pip && pip install -r requirements.txt && pip install openbb",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter"
+      ]
+    }
+  },
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [],
+  "build": {
+    "dockerfile": "Dockerfile"
+  }
+}
